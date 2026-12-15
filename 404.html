@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Signal Lost | Avishek Ojha (ojhaxd)</title>
+    <meta name="description" content="404 Page Not Found on avishekojha.com.np — Interactive Signal Recovery Blaster, Route Inspector, Diagnostic CLI, and Quick Links to TulipTools & BO Portal." />
+
+    <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & CYBER-GLASS AESTHETIC
+           ========================================================================== */
+        :root {
+            --bg-void: #050811;
+            --bg-elevated: rgba(12, 18, 34, 0.78);
+            --bg-card: rgba(16, 24, 46, 0.84);
+            --bg-input: rgba(5, 9, 20, 0.75);
+            --border-subtle: rgba(56, 189, 248, 0.22);
+            --border-bright: rgba(56, 189, 248, 0.55);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --cyan: #22d3ee;
+            --sky: #38bdf8;
+            --violet: #a855f7;
+            --emerald: #10b981;
+            --rose: #f43f5e;
+            --amber: #f59e0b;
+            --glow-cyan: 0 0 28px rgba(34, 211, 238, 0.28);
+            --glow-violet: 0 0 28px rgba(168, 85, 247, 0.25);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        /* Subtle cyber grid background */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+        }
+
+        /* Ambient radial orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+        .orb-cyan {
+            width: 380px;
+            height: 380px;
+            top: -110px;
+            left: -90px;
+            background: radial-gradient(circle, var(--cyan), transparent 70%);
+        }
+        .orb-violet {
+            width: 420px;
+            height: 420px;
+            bottom: -140px;
+            right: -100px;
+            background: radial-gradient(circle, var(--violet), transparent 70%);
+        }
+
+        /* Scanlines overlay */
+        .scanlines-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 30;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(2, 6, 17, 0.14) 0px,
+                rgba(2, 6, 17, 0.14) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        }
+
+        /* Glass surfaces */
+        .glass-panel {
+            background: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-bright);
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* Glitch 404 Hero Typography with Chromatic Aberration */
+        .glitch-hero {
+            position: relative;
+            display: inline-block;
+            font-size: clamp(5.25rem, 18vw, 10.5rem);
+            font-weight: 800;
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            color: var(--text-primary);
+            text-shadow:
+                0 0 25px rgba(34, 211, 238, 0.35),
+                3px 0 0 rgba(244, 63, 94, 0.72),
+                -3px 0 0 rgba(34, 211, 238, 0.78);
+            animation: glitchMain 3.4s infinite steps(1);
+            user-select: none;
+        }
+
+        .glitch-hero::before,
+        .glitch-hero::after {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .glitch-hero::before {
+            color: var(--cyan);
+            z-index: -1;
+            animation: glitchSliceTop 2.6s infinite linear alternate-reverse;
+        }
+
+        .glitch-hero::after {
+            color: var(--rose);
+            z-index: -2;
+            animation: glitchSliceBottom 2.2s infinite linear alternate-reverse;
+        }
+
+        .glitch-burst .glitch-hero {
+            animation: glitchBurstAnim 0.45s steps(2) 2;
+        }
+
+        @keyframes glitchMain {
+            0%, 92%, 100% { transform: translate(0, 0) skew(0deg); }
+            93% { transform: translate(-3px, 1px) skew(-2deg); }
+            95% { transform: translate(3px, -1px) skew(2deg); }
+            97% { transform: translate(-2px, -1px) skew(-1deg); }
+        }
+
+        @keyframes glitchSliceTop {
+            0% { clip-path: inset(0 0 75% 0); transform: translate(-4px, -2px); }
+            50% { clip-path: inset(15% 0 60% 0); transform: translate(4px, 1px); }
+            100% { clip-path: inset(5% 0 70% 0); transform: translate(-3px, 2px); }
+        }
+
+        @keyframes glitchSliceBottom {
+            0% { clip-path: inset(72% 0 0 0); transform: translate(4px, 2px); }
+            50% { clip-path: inset(55% 0 18% 0); transform: translate(-4px, -1px); }
+            100% { clip-path: inset(65% 0 5% 0); transform: translate(3px, -2px); }
+        }
+
+        @keyframes glitchBurstAnim {
+            0% { transform: translate(0, 0) skew(0deg); filter: hue-rotate(0deg); }
+            25% { transform: translate(-8px, 3px) skew(-6deg); filter: hue-rotate(90deg); }
+            50% { transform: translate(8px, -3px) skew(6deg); filter: hue-rotate(180deg); }
+            75% { transform: translate(-5px, -2px) skew(-3deg); filter: hue-rotate(270deg); }
+            100% { transform: translate(0, 0) skew(0deg); filter: hue-rotate(360deg); }
+        }
+
+        /* Layout container */
+        .container-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        @media (min-width: 640px) {
+            .container-shell { padding: 24px; }
+        }
+
+        /* Buttons & inputs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            min-height: 42px;
+        }
+        .btn:active { transform: scale(0.97); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), var(--sky));
+            color: #04101d;
+            box-shadow: 0 8px 24px rgba(34, 211, 238, 0.25);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 10px 30px rgba(34, 211, 238, 0.42);
+            filter: brightness(1.06);
+        }
+
+        .btn-violet {
+            background: rgba(168, 85, 247, 0.16);
+            color: #e9d5ff;
+            border-color: rgba(168, 85, 247, 0.42);
+        }
+        .btn-violet:hover {
+            background: rgba(168, 85, 247, 0.28);
+            border-color: var(--violet);
+        }
+
+        .btn-emerald {
+            background: rgba(16, 185, 129, 0.15);
+            color: #a7f3d0;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+        .btn-emerald:hover {
+            background: rgba(16, 185, 129, 0.26);
+            border-color: var(--emerald);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--border-bright);
+        }
+
+        .input-cyber {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            color: var(--text-primary);
+            border-radius: 11px;
+            padding: 10px 13px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            outline: none;
+            min-height: 42px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .input-cyber:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+        }
+
+        select.input-cyber {
+            cursor: pointer;
+            padding-right: 10px;
+        }
+
+        /* Toast notification */
+        #toast-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: calc(100vw - 32px);
+            width: 350px;
+            pointer-events: none;
+        }
+        .toast-item {
+            background: rgba(10, 16, 32, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-bright);
+            border-left: 4px solid var(--cyan);
+            color: var(--text-primary);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .toast-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Game canvas cursor */
+        #blaster-canvas {
+            display: block;
+            width: 100%;
+            height: 310px;
+            cursor: crosshair;
+            touch-action: none;
+            background: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.07), rgba(4, 8, 18, 0.92) 78%);
+        }
+        @media (min-width: 768px) {
+            #blaster-canvas { height: 340px; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: rgba(5, 8, 17, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.3); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+    </style>
+</head>
+<body class="cyber-grid">
+    <!-- Ambient Background Orbs & Scanlines -->
+    <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+    <div class="ambient-orb orb-violet" aria-hidden="true"></div>
+    <div class="scanlines-overlay" aria-hidden="true"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-box" aria-live="polite"></div>
+
+    <div class="container-shell" id="page-root">
+        <!-- ==================================================================
+             TOP HEADER BAR: BRAND + WEB AUDIO SYNTH CONTROLS
+             ================================================================== -->
+        <header class="glass-panel" style="padding: 12px 16px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                <a href="https://avishekojha.com.np" class="sound-click" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
+                    <div style="width: 38px; height: 38px; border-radius: 11px; background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.4); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--cyan); flex-shrink: 0;">
+                        &gt;_
+                    </div>
+                    <div>
+                        <div class="font-mono" style="font-size: 14px; font-weight: 700; line-height: 1.15;">
+                            avishekojha<span style="color: var(--cyan);">.com.np</span>
+                        </div>
+                        <div class="font-mono" style="font-size: 11px; color: var(--rose); display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--rose); display: inline-block;"></span>
+                            ERR_404 // ROUTE_UNRESOLVED
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Web Audio API Tactile Synth Controls -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <label class="sr-only" for="synth-profile">Audio Profile</label>
+                <select id="synth-profile" class="input-cyber sound-click" style="width: auto; min-height: 36px; padding: 6px 10px; font-size: 11.5px;" title="Select Web Audio Sound Profile">
+                    <option value="cyber">Synth: Cyber Glass</option>
+                    <option value="mech">Synth: Mech Switch</option>
+                    <option value="retro">Synth: Retro 8-Bit</option>
+                </select>
+
+                <button id="mute-toggle-btn" type="button" class="btn btn-ghost" style="min-height: 36px; padding: 6px 12px; font-size: 11.5px;" aria-label="Toggle Sound Effects">
+                    <span id="mute-indicator" style="color: var(--emerald);">🔊 FX ON</span>
+                </button>
+
+                <button id="trigger-glitch-btn" type="button" class="btn btn-violet" style="min-height: 36px; padding: 6px 12px; font-size: 11.5px;">
+                    ⚡ Glitch Pulse
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================================================================
+             1. GLITCH CYBERPUNK 404 HERO & ROUTE INSPECTOR
+             ================================================================== -->
+        <section class="glass-panel" style="padding: clamp(20px, 4vw, 40px); margin-bottom: 24px; position: relative; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; align-items: center;">
+                <!-- Left: Glitch 404 Display & Copy -->
+                <div>
+                    <div class="font-mono" style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.38); color: #fda4af; font-size: 11.5px; margin-bottom: 14px;">
+                        <span>● HTTP 404</span>
+                        <span>•</span>
+                        <span>SIGNAL INTERRUPTED</span>
+                    </div>
+
+                    <div>
+                        <h1 class="glitch-hero" id="hero-404-digits" data-text="404">404</h1>
+                    </div>
+
+                    <h2 style="font-size: clamp(1.45rem, 3.2vw, 2.2rem); font-weight: 700; margin: 14px 0 10px; line-height: 1.2;">
+                        Requested Node Not Found in <span style="color: var(--cyan);">ojhaxd</span> Grid
+                    </h2>
+
+                    <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.65; margin: 0 0 18px; max-width: 560px;">
+                        The path you tried to reach on <strong style="color: var(--text-primary);">avishekojha.com.np</strong> does not exist, was relocated, or is still compiling in the lab. Inspect the route below, test custom paths, play Signal Recovery, or jump straight to an active destination.
+                    </p>
+
+                    <!-- Live Route Readout -->
+                    <div style="background: var(--bg-input); border: 1px solid rgba(34, 211, 238, 0.25); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px;">
+                        <div class="font-mono" style="font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
+                            Resolved Missing Path & Full URL
+                        </div>
+                        <div class="font-mono" style="font-size: 13px; color: var(--cyan); word-break: break-all; font-weight: 600;" id="detected-path-display">
+                            /unknown-route
+                        </div>
+                        <div class="font-mono" style="font-size: 11px; color: var(--text-secondary); word-break: break-all; margin-top: 4px;" id="detected-full-url">
+                            https://avishekojha.com.np/unknown-route
+                        </div>
+                    </div>
+
+                    <!-- Test Path Simulator Form -->
+                    <form id="test-path-form" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                        <input
+                            id="test-path-input"
+                            type="text"
+                            class="input-cyber sound-click"
+                            style="flex: 1 1 200px;"
+                            placeholder="Test path e.g. /secret-lab, /tuliptools, /bo-admin, /ojha-hunt"
+                            aria-label="Test a broken URL path"
+                        />
+                        <button type="submit" class="btn btn-primary sound-click">
+                            Simulate 404 Path
+                        </button>
+                    </form>
+
+                    <!-- Quick Sample Path Chips -->
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px;" class="font-mono">
+                        <span style="color: var(--text-muted);">Presets:</span>
+                        <button type="button" class="btn btn-ghost sample-path-btn sound-click" data-path="/secret-lab" style="min-height: 28px; padding: 3px 9px; font-size: 11px;">/secret-lab</button>
+                        <button type="button" class="btn btn-ghost sample-path-btn sound-click" data-path="/tuliptools" style="min-height: 28px; padding: 3px 9px; font-size: 11px;">/tuliptools</button>
+                        <button type="button" class="btn btn-ghost sample-path-btn sound-click" data-path="/bo-admin" style="min-height: 28px; padding: 3px 9px; font-size: 11px;">/bo-admin</button>
+                        <button type="button" class="btn btn-ghost sample-path-btn sound-click" data-path="/ojha-hunt" style="min-height: 28px; padding: 3px 9px; font-size: 11px;">/ojha-hunt</button>
+                    </div>
+                </div>
+
+                <!-- Right: Quick-Jump Navigation Cards -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
+                    <a href="https://avishekojha.com.np" class="glass-card sound-click" style="padding: 18px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                        <div>
+                            <div class="font-mono" style="font-size: 11px; color: var(--cyan); font-weight: 700;">01 // MAIN HUB</div>
+                            <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">Portfolio Home</div>
+                            <p style="font-size: 12.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.5;">
+                                Return to Avishek Ojha’s primary developer OS, lab & showcase.
+                            </p>
+                        </div>
+                        <div class="font-mono" style="font-size: 11.5px; color: var(--cyan);">avishekojha.com.np &rarr;</div>
+                    </a>
+
+                    <a href="https://tuliptools.avishekojha.com.np" target="_blank" rel="noopener noreferrer" class="glass-card sound-click" style="padding: 18px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                        <div>
+                            <div class="font-mono" style="font-size: 11px; color: var(--amber); font-weight: 700;">02 // UTILITY SUITE</div>
+                            <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">TulipTools</div>
+                            <p style="font-size: 12.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.5;">
+                                Zero-server browser tools, encoders, generators & productivity utilities.
+                            </p>
+                        </div>
+                        <div class="font-mono" style="font-size: 11.5px; color: var(--amber);">tuliptools.avishekojha.com.np ↗</div>
+                    </a>
+
+                    <a href="https://bo.avishekojha.com.np" target="_blank" rel="noopener noreferrer" class="glass-card sound-click" style="padding: 18px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                        <div>
+                            <div class="font-mono" style="font-size: 11px; color: var(--emerald); font-weight: 700;">03 // WEB PORTAL</div>
+                            <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">BO Portal</div>
+                            <p style="font-size: 12.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.5;">
+                                Access the dedicated BO web application & operations dashboard.
+                            </p>
+                        </div>
+                        <div class="font-mono" style="font-size: 11.5px; color: var(--emerald);">bo.avishekojha.com.np ↗</div>
+                    </a>
+
+                    <a href="https://avishekojha.com.np/#projects" class="glass-card sound-click" style="padding: 18px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                        <div>
+                            <div class="font-mono" style="font-size: 11px; color: #d8b4fe; font-weight: 700;">04 // REPOS & BUILDS</div>
+                            <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">Projects & APKs</div>
+                            <p style="font-size: 12.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.5;">
+                                Inspect Ojha Hunt 3D APK, Reelself PixelShield, Canvas Studio & /mcp.
+                            </p>
+                        </div>
+                        <div class="font-mono" style="font-size: 11.5px; color: #d8b4fe;">#projects &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             3. INTERACTIVE MINI-GAME: SIGNAL RECOVERY / GLITCH BLASTER
+             ================================================================== -->
+        <section class="glass-panel" style="padding: clamp(18px, 3vw, 28px); margin-bottom: 24px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+                <div>
+                    <div class="font-mono" style="font-size: 11px; color: var(--cyan); font-weight: 700; letter-spacing: 0.08em;">
+                        INTERACTIVE ARCADE // SIGNAL RECOVERY
+                    </div>
+                    <h2 style="font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-weight: 700; margin: 2px 0 0;">
+                        Glitch Blaster — Clear Corrupted 404 Drones
+                    </h2>
+                </div>
+
+                <!-- Live Scoreboard -->
+                <div class="font-mono" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px;">
+                    <div style="padding: 7px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid rgba(34,211,238,0.25);">
+                        SCORE: <strong id="game-score" style="color: var(--cyan);">0</strong>
+                    </div>
+                    <div style="padding: 7px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid rgba(168,85,247,0.3);">
+                        COMBO: <strong id="game-combo" style="color: #e9d5ff;">1x</strong>
+                    </div>
+                    <div style="padding: 7px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid rgba(16,185,129,0.3);">
+                        BEST: <strong id="game-best" style="color: var(--emerald);">0</strong>
+                    </div>
+                    <div style="padding: 7px 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid rgba(245,158,11,0.3);">
+                        SIGNAL: <strong id="game-signal" style="color: var(--amber);">40%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Frame -->
+            <div style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(34, 211, 238, 0.28);">
+                <canvas id="blaster-canvas"></canvas>
+
+                <!-- Start / Restored Overlay -->
+                <div id="game-overlay" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; background: rgba(5, 8, 17, 0.72); backdrop-filter: blur(4px);">
+                    <div class="font-mono" style="font-size: 13px; color: var(--cyan); font-weight: 700; margin-bottom: 6px;">
+                        CORRUPTED [404] PACKETS DETECTED
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-secondary); max-width: 440px; margin: 0 0 16px; line-height: 1.55;">
+                        Tap or click the drifting <strong>404</strong> glitch drones before they escape to boost signal recovery, build combos, and detonate particle bursts!
+                    </p>
+                    <button id="start-game-btn" type="button" class="btn btn-primary">
+                        ▶ Launch Glitch Blaster
+                    </button>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px;">
+                <span class="font-mono" style="font-size: 11.5px; color: var(--text-secondary);" id="game-status-msg">
+                    Tip: Faster/smaller violet drones award bonus points. High score saved locally.
+                </span>
+                <div style="display: flex; gap: 8px;">
+                    <button id="restart-game-btn" type="button" class="btn btn-ghost sound-click" style="min-height: 36px; padding: 6px 12px; font-size: 11.5px;">
+                        ↻ Reset / New Wave
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             4 & 5. DIAGNOSTIC CMD TERMINAL + LIVE TELEMETRY READOUT
+             ================================================================== -->
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 24px;">
+            <!-- Diagnostic CMD Terminal -->
+            <div class="glass-panel" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+                        <div>
+                            <div class="font-mono" style="font-size: 11px; color: var(--emerald); font-weight: 700;">
+                                DIAGNOSTIC CONSOLE // CLI
+                            </div>
+                            <h2 style="font-size: 18px; font-weight: 700; margin: 2px 0 0;">ojhaxd 404 Recovery CMD</h2>
+                        </div>
+                        <span class="font-mono" style="font-size: 11px; color: var(--text-muted);">v4.04</span>
+                    </div>
+
+                    <!-- Quick Command Chips -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="help" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">help</button>
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="status" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">status</button>
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="trace" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">trace</button>
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="tuliptools" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">tuliptools</button>
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="bo" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">bo</button>
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="glitch" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">glitch</button>
+                        <button type="button" class="btn btn-ghost cmd-chip sound-click" data-cmd="clear" style="min-height: 30px; padding: 4px 9px; font-size: 11px;">clear</button>
+                    </div>
+
+                    <!-- Terminal Output Log -->
+                    <div id="cmd-log" class="font-mono" style="background: var(--bg-input); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 12px; padding: 12px; height: 220px; overflow-y: auto; font-size: 12px; line-height: 1.6; margin-bottom: 12px;">
+                        <div style="color: var(--cyan);">[BOOT] 404 Recovery Shell initialized for avishekojha.com.np</div>
+                        <div style="color: var(--text-secondary);">Type <span style="color: var(--emerald); font-weight: 700;">help</span> to inspect available recovery commands.</div>
+                    </div>
+                </div>
+
+                <!-- Command Input Form -->
+                <form id="cmd-form" style="display: flex; gap: 8px; align-items: center;">
+                    <span class="font-mono" style="color: var(--emerald); font-weight: 700; font-size: 13px; flex-shrink: 0;">&gt;_</span>
+                    <input
+                        id="cmd-input"
+                        type="text"
+                        class="input-cyber"
+                        placeholder="Enter command (help, status, trace, home, tuliptools, bo, sound, clear, glitch)..."
+                        autocomplete="off"
+                        aria-label="Diagnostic command input"
+                    />
+                    <button type="submit" class="btn btn-emerald sound-click" style="flex-shrink: 0;">Run</button>
+                </form>
+            </div>
+
+            <!-- Live Telemetry & Device/Network Readout -->
+            <div class="glass-panel" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+                <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+                        <div>
+                            <div class="font-mono" style="font-size: 11px; color: var(--amber); font-weight: 700;">
+                                REAL-TIME NODE TELEMETRY
+                            </div>
+                            <h2 style="font-size: 18px; font-weight: 700; margin: 2px 0 0;">Client & Nepal Time Readout</h2>
+                        </div>
+                        <span class="font-mono" style="font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(16,185,129,0.14); color: var(--emerald); border: 1px solid rgba(16,185,129,0.35);" id="net-status-badge">
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <div class="font-mono" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; font-size: 12px;">
+                        <div style="background: var(--bg-input); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 11px;">
+                            <div style="font-size: 10px; color: var(--text-muted);">NEPAL TIME (UTC+5:45)</div>
+                            <div id="telem-npt" style="font-size: 14px; font-weight: 700; color: var(--cyan); margin-top: 3px;">--:--:--</div>
+                            <div id="telem-npt-date" style="font-size: 10.5px; color: var(--text-secondary); margin-top: 2px;">Loading...</div>
+                        </div>
+
+                        <div style="background: var(--bg-input); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 11px;">
+                            <div style="font-size: 10px; color: var(--text-muted);">VIEWPORT & DPR</div>
+                            <div id="telem-viewport" style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-top: 3px;">0 x 0</div>
+                            <div id="telem-layout-mode" style="font-size: 10.5px; color: #e9d5ff; margin-top: 2px;">Detecting...</div>
+                        </div>
+
+                        <div style="background: var(--bg-input); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 11px;">
+                            <div style="font-size: 10px; color: var(--text-muted);">PLATFORM / LANGUAGE</div>
+                            <div id="telem-platform" style="font-size: 12.5px; font-weight: 700; color: var(--emerald); margin-top: 3px; word-break: break-word;">--</div>
+                            <div id="telem-lang" style="font-size: 10.5px; color: var(--text-secondary); margin-top: 2px;">--</div>
+                        </div>
+
+                        <div style="background: var(--bg-input); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 11px;">
+                            <div style="font-size: 10px; color: var(--text-muted);">USER AGENT SUMMARY</div>
+                            <div id="telem-ua" style="font-size: 11px; color: var(--text-secondary); margin-top: 4px; line-height: 1.45; word-break: break-word;">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button id="copy-diag-btn" type="button" class="btn btn-primary sound-click" style="flex: 1 1 190px;">
+                        📋 Copy Diagnostic Report
+                    </button>
+                    <a href="https://avishekojha.com.np" class="btn btn-ghost sound-click">
+                        &larr; Back to avishekojha.com.np
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="font-mono" style="text-align: center; padding: 14px 8px 28px; font-size: 11.5px; color: var(--text-muted);">
+            <div>Avishek Ojha (<span style="color: var(--cyan);">ojhaxd</span>) • <a href="https://avishekojha.com.np" style="color: var(--text-secondary); text-decoration: none;">avishekojha.com.np</a> • Damak, Nepal</div>
+            <div style="margin-top: 4px;">Subdomains: <a href="https://tuliptools.avishekojha.com.np" target="_blank" rel="noopener noreferrer" style="color: var(--amber); text-decoration: none;">tuliptools.avishekojha.com.np</a> • <a href="https://bo.avishekojha.com.np" target="_blank" rel="noopener noreferrer" style="color: var(--emerald); text-decoration: none;">bo.avishekojha.com.np</a></div>
+        </footer>
+    </div>
+
+    <script>
+        /* ======================================================================
+           1. WEB AUDIO API TACTILE SYNTHESIZER (CYBER GLASS / MECH / RETRO 8-BIT)
+           ====================================================================== */
+        const SoundFX = (() => {
+            let ctx = null;
+            let enabled = true;
+            let profile = 'cyber';
+
+            function ensureCtx() {
+                if (!enabled) return null;
+                if (!ctx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) ctx = new AudioContextClass();
+                }
+                if (ctx && ctx.state === 'suspended') {
+                    ctx.resume().catch(() => {});
+                }
+                return ctx;
+            }
+
+            function play({ freq = 520, endFreq = null, type = 'sine', duration = 0.06, gainPeak = 0.055, delay = 0 }) {
+                if (!enabled) return;
+                const audio = ensureCtx();
+                if (!audio) return;
+
+                try {
+                    const now = audio.currentTime + delay;
+                    const osc = audio.createOscillator();
+                    const gain = audio.createGain();
+
+                    let chosenType = type;
+                    let startF = freq;
+                    let stopF = endFreq !== null ? endFreq : freq;
+                    let dur = duration;
+                    let peak = gainPeak;
+
+                    if (profile === 'mech') {
+                        chosenType = 'square';
+                        startF = freq * 0.75;
+                        stopF = freq * 0.45;
+                        dur = Math.min(duration, 0.036);
+                        peak = gainPeak * 0.72;
+                    } else if (profile === 'retro') {
+                        chosenType = 'sawtooth';
+                        startF = Math.round(freq * 1.1);
+                        stopF = endFreq !== null ? Math.round(endFreq * 1.1) : startF;
+                        dur = Math.max(duration, 0.075);
+                        peak = gainPeak * 0.65;
+                    }
+
+                    osc.type = chosenType;
+                    osc.frequency.setValueAtTime(Math.max(40, startF), now);
+                    if (stopF !== startF) {
+                        osc.frequency.exponentialRampToValueAtTime(Math.max(40, stopF), now + dur);
+                    }
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(peak, now + 0.006);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+                    osc.connect(gain);
+                    gain.connect(audio.destination);
+
+                    osc.start(now);
+                    osc.stop(now + dur + 0.01);
+                } catch (_) {}
+            }
+
+            return {
+                click: () => play({ freq: 620, endFreq: 420, type: 'sine', duration: 0.045, gainPeak: 0.05 }),
+                hover: () => play({ freq: 880, endFreq: 960, type: 'triangle', duration: 0.025, gainPeak: 0.022 }),
+                success: () => {
+                    play({ freq: 587.33, type: 'triangle', duration: 0.08, gainPeak: 0.06, delay: 0 });
+                    play({ freq: 880, type: 'triangle', duration: 0.12, gainPeak: 0.06, delay: 0.075 });
+                },
+                errorBuzz: () => {
+                    play({ freq: 185, endFreq: 120, type: 'sawtooth', duration: 0.14, gainPeak: 0.07, delay: 0 });
+                    play({ freq: 145, endFreq: 95, type: 'square', duration: 0.14, gainPeak: 0.055, delay: 0.11 });
+                },
+                laser: (pitchBoost = 0) => play({
+                    freq: 920 + pitchBoost,
+                    endFreq: 240,
+                    type: 'sawtooth',
+                    duration: 0.07,
+                    gainPeak: 0.055
+                }),
+                explosion: () => {
+                    play({ freq: 160, endFreq: 48, type: 'sawtooth', duration: 0.18, gainPeak: 0.08 });
+                },
+                glitch: () => {
+                    [740, 310, 990, 210, 620].forEach((f, idx) => {
+                        play({ freq: f, type: 'square', duration: 0.035, gainPeak: 0.045, delay: idx * 0.032 });
+                    });
+                },
+                setEnabled: (val) => { enabled = Boolean(val); },
+                isEnabled: () => enabled,
+                setProfile: (p) => { profile = p; },
+                getProfile: () => profile
+            };
+        })();
+
+        /* ======================================================================
+           2. TOAST HELPER & GLOBAL UI SOUND BINDINGS
+           ====================================================================== */
+        function showToast(message, accentColor = 'var(--cyan)') {
+            const box = document.getElementById('toast-box');
+            const item = document.createElement('div');
+            item.className = 'toast-item';
+            item.style.borderLeftColor = accentColor;
+            item.textContent = message;
+            box.appendChild(item);
+
+            requestAnimationFrame(() => item.classList.add('show'));
+            setTimeout(() => {
+                item.classList.remove('show');
+                setTimeout(() => item.remove(), 250);
+            }, 3000);
+        }
+
+        document.getElementById('mute-toggle-btn').addEventListener('click', () => {
+            const next = !SoundFX.isEnabled();
+            SoundFX.setEnabled(next);
+            const indicator = document.getElementById('mute-indicator');
+            if (next) {
+                indicator.textContent = '🔊 FX ON';
+                indicator.style.color = 'var(--emerald)';
+                SoundFX.success();
+                showToast('Web Audio Synthesizer unmuted');
+            } else {
+                indicator.textContent = '🔇 MUTED';
+                indicator.style.color = 'var(--rose)';
+                showToast('Web Audio Synthesizer muted', 'var(--rose)');
+            }
+        });
+
+        document.getElementById('synth-profile').addEventListener('change', (e) => {
+            SoundFX.setProfile(e.target.value);
+            SoundFX.success();
+            showToast(`Audio profile set to ${e.target.options[e.target.selectedIndex].text}`);
+        });
+
+        function triggerGlitchPulse() {
+            const root = document.getElementById('page-root');
+            root.classList.remove('glitch-burst');
+            void root.offsetWidth;
+            root.classList.add('glitch-burst');
+            SoundFX.glitch();
+            setTimeout(() => root.classList.remove('glitch-burst'), 950);
+        }
+
+        document.getElementById('trigger-glitch-btn').addEventListener('click', () => {
+            triggerGlitchPulse();
+            showToast('404 Chromatic Glitch Pulse triggered!', 'var(--violet)');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.sound-click')) {
+                SoundFX.click();
+            }
+        });
+
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('.glass-card, .btn')) {
+                SoundFX.hover();
+            }
+        }, { passive: true });
+
+        /* ======================================================================
+           3. ROUTE INSPECTOR & LIVE PATH SIMULATOR
+           ====================================================================== */
+        let currentSimulatedPath = '';
+
+        function resolveInitialMissingPath() {
+            const rawPath = window.location.pathname || '/';
+            const queryPath = new URLSearchParams(window.location.search).get('path');
+            const hashPath = window.location.hash && window.location.hash !== '#'
+                ? window.location.hash.replace(/^#/, '')
+                : '';
+
+            if (queryPath) return queryPath.startsWith('/') ? queryPath : '/' + queryPath;
+            if (hashPath) return hashPath.startsWith('/') ? hashPath : '/' + hashPath;
+            if (rawPath && rawPath !== '/' && !rawPath.endsWith('404.html')) return rawPath;
+            return '/missing-endpoint';
+        }
+
+        function updateRouteDisplay(pathStr, playErr = false) {
+            let clean = (pathStr || '/unknown').trim();
+            if (!clean.startsWith('/')) clean = '/' + clean;
+            currentSimulatedPath = clean;
+
+            const origin = (window.location.origin && window.location.origin !== 'null')
+                ? window.location.origin
+                : 'https://avishekojha.com.np';
+
+            document.getElementById('detected-path-display').textContent = clean;
+            document.getElementById('detected-full-url').textContent = `${origin}${clean}`;
+
+            if (playErr) {
+                SoundFX.errorBuzz();
+                triggerGlitchPulse();
+                showToast(`404 Simulated for route: ${clean}`, 'var(--rose)');
+            }
+        }
+
+        document.getElementById('test-path-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('test-path-input').value.trim() || '/custom-404-test';
+            updateRouteDisplay(val, true);
+            appendCmdLine(`trace --path "${currentSimulatedPath}" -> HTTP 404 NOT_FOUND`, 'var(--rose)');
+        });
+
+        document.querySelectorAll('.sample-path-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const p = btn.getAttribute('data-path');
+                document.getElementById('test-path-input').value = p;
+                updateRouteDisplay(p, true);
+                appendCmdLine(`inspect ${p} -> Route unregistered on host`, 'var(--amber)');
+            });
+        });
+
+        /* ======================================================================
+           4. INTERACTIVE MINI-GAME: SIGNAL RECOVERY / GLITCH BLASTER
+           ====================================================================== */
+        const BlasterGame = (() => {
+            const canvas = document.getElementById('blaster-canvas');
+            const ctx = canvas.getContext('2d');
+            const overlay = document.getElementById('game-overlay');
+            const scoreEl = document.getElementById('game-score');
+            const comboEl = document.getElementById('game-combo');
+            const bestEl = document.getElementById('game-best');
+            const signalEl = document.getElementById('game-signal');
+            const statusEl = document.getElementById('game-status-msg');
+
+            const BEST_KEY = 'ojhaxd_404_blaster_best';
+            let bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+            bestEl.textContent = bestScore;
+
+            let running = false;
+            let score = 0;
+            let combo = 1;
+            let signalPct = 40;
+            let drones = [];
+            let particles = [];
+            let popups = [];
+            let spawnTimer = 0;
+            let rafId = null;
+            let lastFrameTime = 0;
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = Math.max(280, Math.floor(rect.width * dpr));
+                canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function logicalSize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                return { w: canvas.width / dpr, h: canvas.height / dpr };
+            }
+
+            function updateHud() {
+                scoreEl.textContent = score;
+                comboEl.textContent = `${combo}x`;
+                bestEl.textContent = bestScore;
+                signalEl.textContent = `${Math.max(0, Math.min(100, Math.round(signalPct)))}%`;
+            }
+
+            function spawnDrone() {
+                const { w, h } = logicalSize();
+                const isFast = Math.random() < 0.34;
+                const radius = isFast ? 21 : 27;
+                const fromLeft = Math.random() < 0.5;
+                const x = fromLeft ? -radius - 8 : w + radius + 8;
+                const y = 36 + Math.random() * Math.max(60, h - 72);
+                const speedBase = (isFast ? 115 : 74) + Math.min(95, score * 0.25);
+                const targetX = w * (0.25 + Math.random() * 0.5);
+                const targetY = 36 + Math.random() * Math.max(60, h - 72);
+                const angle = Math.atan2(targetY - y, targetX - x);
+
+                drones.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speedBase,
+                    vy: Math.sin(angle) * speedBase,
+                    radius,
+                    isFast,
+                    wobblePhase: Math.random() * Math.PI * 2,
+                    life: 5.5
+                });
+            }
+
+            function spawnExplosion(x, y, color) {
+                for (let i = 0; i < 18; i++) {
+                    const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+                    const spd = 55 + Math.random() * 145;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        alpha: 1,
+                        size: 2 + Math.random() * 2.8,
+                        color
+                    });
+                }
+            }
+
+            function startGame(resetScore = true) {
+                resizeCanvas();
+                if (resetScore) {
+                    score = 0;
+                    combo = 1;
+                    signalPct = 40;
+                }
+                drones = [];
+                particles = [];
+                popups = [];
+                spawnTimer = 0;
+                running = true;
+                overlay.style.display = 'none';
+                statusEl.textContent = 'Active scan: Hit 404 drones to boost signal recovery to 100%!';
+                updateHud();
+                SoundFX.success();
+
+                cancelAnimationFrame(rafId);
+                lastFrameTime = performance.now();
+                rafId = requestAnimationFrame(loop);
+            }
+
+            function completeRecovery() {
+                running = false;
+                signalPct = 100;
+                updateHud();
+                SoundFX.success();
+                overlay.style.display = 'flex';
+                overlay.innerHTML = `
+                    <div class="font-mono" style="font-size: 14px; color: var(--emerald); font-weight: 800; margin-bottom: 6px;">
+                        ✓ SIGNAL RESTORED (100%) — SCORE: ${score}
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-secondary); max-width: 430px; margin: 0 0 16px;">
+                        Corrupted 404 packets purged! Jump back to the main hub or play another high-score wave.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                        <a href="https://avishekojha.com.np" class="btn btn-primary">Return to Home Hub</a>
+                        <button type="button" id="overlay-replay-btn" class="btn btn-ghost">Play Again</button>
+                    </div>
+                `;
+                document.getElementById('overlay-replay-btn').addEventListener('click', () => startGame(true));
+                showToast('Signal Recovery 100% complete!', 'var(--emerald)');
+            }
+
+            function handleShot(clientX, clientY) {
+                if (!running) return;
+                const rect = canvas.getBoundingClientRect();
+                const px = clientX - rect.left;
+                const py = clientY - rect.top;
+
+                let hitIndex = -1;
+                for (let i = drones.length - 1; i >= 0; i--) {
+                    const d = drones[i];
+                    const dist = Math.hypot(px - d.x, py - d.y);
+                    if (dist <= d.radius + 10) {
+                        hitIndex = i;
+                        break;
+                    }
+                }
+
+                if (hitIndex !== -1) {
+                    const hit = drones[hitIndex];
+                    drones.splice(hitIndex, 1);
+
+                    const basePts = hit.isFast ? 25 : 15;
+                    const gained = basePts * combo;
+                    score += gained;
+                    combo = Math.min(8, combo + 1);
+                    signalPct = Math.min(100, signalPct + (hit.isFast ? 6 : 4));
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        localStorage.setItem(BEST_KEY, String(bestScore));
+                    }
+
+                    const burstColor = hit.isFast ? '#c084fc' : '#22d3ee';
+                    spawnExplosion(hit.x, hit.y, burstColor);
+                    popups.push({ x: hit.x, y: hit.y, text: `+${gained}`, alpha: 1, color: burstColor });
+                    SoundFX.laser(combo * 35);
+                    SoundFX.explosion();
+                    updateHud();
+
+                    if (signalPct >= 100) {
+                        completeRecovery();
+                    }
+                } else {
+                    combo = 1;
+                    SoundFX.laser(-120);
+                    particles.push({
+                        x: px, y: py, vx: 0, vy: 0, alpha: 0.7, size: 6, color: '#f43f5e'
+                    });
+                    updateHud();
+                }
+            }
+
+            function loop(now) {
+                if (!running) return;
+                const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+                lastFrameTime = now;
+
+                const { w, h } = logicalSize();
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle radar grid
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.06)';
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx < w; gx += 48) {
+                    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+                }
+                for (let gy = 0; gy < h; gy += 48) {
+                    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+                }
+
+                spawnTimer -= dt;
+                if (spawnTimer <= 0 && drones.length < 7) {
+                    spawnDrone();
+                    spawnTimer = Math.max(0.45, 1.05 - score * 0.0012);
+                }
+
+                // Update & draw 404 drones
+                for (let i = drones.length - 1; i >= 0; i--) {
+                    const d = drones[i];
+                    d.wobblePhase += dt * 4.2;
+                    d.x += d.vx * dt;
+                    d.y += (d.vy + Math.cos(d.wobblePhase) * 24) * dt;
+                    d.life -= dt;
+
+                    if (d.x < -90 || d.x > w + 90 || d.life <= 0) {
+                        drones.splice(i, 1);
+                        combo = 1;
+                        signalPct = Math.max(5, signalPct - 2);
+                        updateHud();
+                        continue;
+                    }
+
+                    const strokeCol = d.isFast ? '#c084fc' : '#22d3ee';
+                    const fillCol = d.isFast ? 'rgba(168, 85, 247, 0.2)' : 'rgba(34, 211, 238, 0.16)';
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = fillCol;
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = strokeCol;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = `700 ${d.isFast ? 11 : 12}px "JetBrains Mono", monospace`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('404', d.x, d.y);
+                    ctx.restore();
+                }
+
+                // Update & draw particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const pt = particles[i];
+                    pt.x += pt.vx * dt;
+                    pt.y += pt.vy * dt;
+                    pt.alpha -= dt * 2.1;
+                    if (pt.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, pt.alpha);
+                    ctx.fillStyle = pt.color;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Update & draw score popups
+                for (let i = popups.length - 1; i >= 0; i--) {
+                    const pop = popups[i];
+                    pop.y -= 32 * dt;
+                    pop.alpha -= dt * 1.6;
+                    if (pop.alpha <= 0) {
+                        popups.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, pop.alpha);
+                    ctx.fillStyle = pop.color;
+                    ctx.font = '700 12px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(pop.text, pop.x, pop.y);
+                    ctx.restore();
+                }
+
+                rafId = requestAnimationFrame(loop);
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                handleShot(e.clientX, e.clientY);
+            });
+
+            document.getElementById('start-game-btn').addEventListener('click', () => startGame(true));
+            document.getElementById('restart-game-btn').addEventListener('click', () => startGame(true));
+            window.addEventListener('resize', () => {
+                if (running) resizeCanvas();
+            });
+
+            resizeCanvas();
+            return { startGame };
+        })();
+
+        /* ======================================================================
+           5. INTERACTIVE DIAGNOSTIC CMD TERMINAL
+           ====================================================================== */
+        const cmdLog = document.getElementById('cmd-log');
+        const cmdForm = document.getElementById('cmd-form');
+        const cmdInput = document.getElementById('cmd-input');
+
+        function appendCmdLine(text, color = 'var(--text-secondary)') {
+            const div = document.createElement('div');
+            div.style.color = color;
+            div.textContent = text;
+            cmdLog.appendChild(div);
+            cmdLog.scrollTop = cmdLog.scrollHeight;
+        }
+
+        function runDiagnosticCommand(raw) {
+            const trimmed = raw.trim();
+            if (!trimmed) return;
+            appendCmdLine(`ojhaxd@404:~$ ${trimmed}`, 'var(--cyan)');
+
+            const parts = trimmed.toLowerCase().split(/\s+/);
+            const cmd = parts[0];
+
+            switch (cmd) {
+                case 'help':
+                    appendCmdLine('Commands: help | status | trace | home | tuliptools | bo | sound | clear | glitch', 'var(--emerald)');
+                    break;
+                case 'status':
+                    appendCmdLine(`HTTP 404 | Host: avishekojha.com.np | Network: ${navigator.onLine ? 'ONLINE' : 'OFFLINE'} | Synth: ${SoundFX.isEnabled() ? SoundFX.getProfile().toUpperCase() : 'MUTED'}`, 'var(--text-primary)');
+                    break;
+                case 'trace':
+                    appendCmdLine(`TRACE ROUTE -> Path: ${currentSimulatedPath || '/unknown'} | Edge: Damak-NP | Node: ojhaxd-404`, 'var(--amber)');
+                    break;
+                case 'home':
+                    appendCmdLine('Navigating to https://avishekojha.com.np ...', 'var(--cyan)');
+                    SoundFX.success();
+                    setTimeout(() => { window.location.href = 'https://avishekojha.com.np'; }, 350);
+                    break;
+                case 'tuliptools':
+                    appendCmdLine('Opening https://tuliptools.avishekojha.com.np ...', 'var(--amber)');
+                    SoundFX.success();
+                    window.open('https://tuliptools.avishekojha.com.np', '_blank', 'noopener,noreferrer');
+                    break;
+                case 'bo':
+                    appendCmdLine('Opening https://bo.avishekojha.com.np ...', 'var(--emerald)');
+                    SoundFX.success();
+                    window.open('https://bo.avishekojha.com.np', '_blank', 'noopener,noreferrer');
+                    break;
+                case 'sound': {
+                    const arg = parts[1];
+                    if (arg === 'off' || arg === 'mute') {
+                        SoundFX.setEnabled(false);
+                        document.getElementById('mute-indicator').textContent = '🔇 MUTED';
+                        document.getElementById('mute-indicator').style.color = 'var(--rose)';
+                        appendCmdLine('Audio synthesizer MUTED.', 'var(--rose)');
+                    } else if (arg === 'on' || arg === 'unmute') {
+                        SoundFX.setEnabled(true);
+                        document.getElementById('mute-indicator').textContent = '🔊 FX ON';
+                        document.getElementById('mute-indicator').style.color = 'var(--emerald)';
+                        SoundFX.success();
+                        appendCmdLine('Audio synthesizer ENABLED.', 'var(--emerald)');
+                    } else if (['cyber', 'mech', 'retro'].includes(arg)) {
+                        SoundFX.setEnabled(true);
+                        SoundFX.setProfile(arg);
+                        document.getElementById('synth-profile').value = arg;
+                        SoundFX.success();
+                        appendCmdLine(`Audio profile switched to ${arg.toUpperCase()}.`, 'var(--cyan)');
+                    } else {
+                        const nextState = !SoundFX.isEnabled();
+                        SoundFX.setEnabled(nextState);
+                        document.getElementById('mute-indicator').textContent = nextState ? '🔊 FX ON' : '🔇 MUTED';
+                        document.getElementById('mute-indicator').style.color = nextState ? 'var(--emerald)' : 'var(--rose)';
+                        appendCmdLine(`Sound toggled -> ${nextState ? 'ON' : 'OFF'} (use: sound cyber|mech|retro|on|off)`, 'var(--cyan)');
+                    }
+                    break;
+                }
+                case 'glitch':
+                    triggerGlitchPulse();
+                    appendCmdLine('Injected chromatic glitch burst into viewport.', '#e9d5ff');
+                    break;
+                case 'clear':
+                    cmdLog.innerHTML = '';
+                    appendCmdLine('[CLEAR] Console buffer wiped.', 'var(--text-muted)');
+                    break;
+                default:
+                    SoundFX.errorBuzz();
+                    appendCmdLine(`Unknown command '${cmd}'. Type 'help' for valid commands.`, 'var(--rose)');
+            }
+        }
+
+        cmdForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            runDiagnosticCommand(cmdInput.value);
+            cmdInput.value = '';
+        });
+
+        document.querySelectorAll('.cmd-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                runDiagnosticCommand(chip.getAttribute('data-cmd'));
+            });
+        });
+
+        /* ======================================================================
+           6. LIVE TELEMETRY (NEPAL TIME UTC+5:45, VIEWPORT, DEVICE, REPORT)
+           ====================================================================== */
+        function updateNepalClock() {
+            const now = new Date();
+            const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+            const npt = new Date(utcMs + 5.75 * 3600000);
+
+            const hh = String(npt.getHours()).padStart(2, '0');
+            const mm = String(npt.getMinutes()).padStart(2, '0');
+            const ss = String(npt.getSeconds()).padStart(2, '0');
+            document.getElementById('telem-npt').textContent = `${hh}:${mm}:${ss} NPT`;
+
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            document.getElementById('telem-npt-date').textContent =
+                `${days[npt.getDay()]}, ${months[npt.getMonth()]} ${npt.getDate()}, ${npt.getFullYear()}`;
+        }
+
+        function updateDeviceTelemetry() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const dpr = (window.devicePixelRatio || 1).toFixed(1);
+            document.getElementById('telem-viewport').textContent = `${w} x ${h} (@${dpr}x)`;
+
+            let mode = 'Desktop PC';
+            if (w < 640) mode = 'Mobile Phone';
+            else if (w < 1024) mode = 'Tablet / Compact';
+            document.getElementById('telem-layout-mode').textContent = `${mode} • Touch: ${navigator.maxTouchPoints > 0 ? 'Yes' : 'No'}`;
+
+            const plat = (navigator.userAgentData && navigator.userAgentData.platform)
+                ? navigator.userAgentData.platform
+                : (navigator.platform || 'Unknown OS');
+            document.getElementById('telem-platform').textContent = plat;
+            document.getElementById('telem-lang').textContent = `Locale: ${navigator.language || 'en-US'}`;
+
+            const ua = navigator.userAgent || 'Unavailable';
+            document.getElementById('telem-ua').textContent = ua.length > 110 ? ua.slice(0, 110) + '…' : ua;
+
+            const badge = document.getElementById('net-status-badge');
+            if (navigator.onLine) {
+                badge.textContent = 'ONLINE';
+                badge.style.color = 'var(--emerald)';
+                badge.style.borderColor = 'rgba(16,185,129,0.35)';
+            } else {
+                badge.textContent = 'OFFLINE';
+                badge.style.color = 'var(--rose)';
+                badge.style.borderColor = 'rgba(244,63,94,0.35)';
+            }
+        }
+
+        function buildDiagnosticReport() {
+            return [
+                '=== AVISHEK OJHA (ojhaxd) — 404 DIAGNOSTIC REPORT ===',
+                `Site: https://avishekojha.com.np`,
+                `Requested Path: ${currentSimulatedPath}`,
+                `Nepal Time (UTC+5:45): ${document.getElementById('telem-npt').textContent} (${document.getElementById('telem-npt-date').textContent})`,
+                `Viewport: ${document.getElementById('telem-viewport').textContent} (${document.getElementById('telem-layout-mode').textContent})`,
+                `Platform: ${document.getElementById('telem-platform').textContent} | Lang: ${navigator.language || 'en'}`,
+                `Network Status: ${navigator.onLine ? 'ONLINE' : 'OFFLINE'}`,
+                `User-Agent: ${navigator.userAgent}`,
+                '======================================================='
+            ].join('\n');
+        }
+
+        document.getElementById('copy-diag-btn').addEventListener('click', () => {
+            const report = buildDiagnosticReport();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(report).then(() => {
+                    SoundFX.success();
+                    showToast('Diagnostic report copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopy(report);
+                });
+            } else {
+                fallbackCopy(report);
+            }
+        });
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                SoundFX.success();
+                showToast('Diagnostic report copied!');
+            } catch (_) {
+                SoundFX.errorBuzz();
+                showToast('Copy failed — check browser permissions.', 'var(--rose)');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Initialize Route, Clock, Telemetry & Initial 404 Audio Buzz
+        updateRouteDisplay(resolveInitialMissingPath(), false);
+        updateNepalClock();
+        updateDeviceTelemetry();
+        setInterval(updateNepalClock, 1000);
+        window.addEventListener('resize', updateDeviceTelemetry);
+        window.addEventListener('online', updateDeviceTelemetry);
+        window.addEventListener('offline', updateDeviceTelemetry);
+
+        // Gentle initial 404 buzz on first user interaction if audio is ready
+        window.addEventListener('pointerdown', () => {
+            SoundFX.errorBuzz();
+        }, { once: true });
+    </script>
+</body>
+</html>
